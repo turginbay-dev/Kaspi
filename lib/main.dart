@@ -1,459 +1,734 @@
 import 'package:flutter/material.dart';
 
-const _kaspiRed = Color(0xFFE53935);
-const _kaspiRedSoft = Color(0xFFFFE2DF);
-const _pageBackground = Color(0xFFF3F4F7);
-const _textPrimary = Color(0xFF181C25);
-const _textSecondary = Color(0xFF667085);
-const _cardBorder = Color(0xFFE6E8EE);
+const _kaspiRed = Color(0xFFE31E24);
+const _kaspiRedSoft = Color(0xFFFFE8E6);
+const _background = Color(0xFFF3F4F6);
+const _surface = Colors.white;
+const _border = Color(0xFFE7E8EC);
+const _textPrimary = Color(0xFF17181C);
+const _textSecondary = Color(0xFF7E838D);
+const _linkBlue = Color(0xFF2E5BFF);
+const _identityPreviewAsset = 'assets/id_preview.png';
+const _identityPdfName = 'foto_pdf.pdf';
+const _egovKaspiSplashAsset = 'lib/Egov kaspi .png';
+const _entrySplashDuration = Duration(seconds: 8);
 
 void main() {
-  runApp(const KaspiGovApp());
+  runApp(const KaspiMockupApp());
 }
 
-class KaspiGovApp extends StatelessWidget {
-  const KaspiGovApp({super.key});
+class KaspiMockupApp extends StatelessWidget {
+  const KaspiMockupApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Kaspi Gosuslugi Mockup',
+      title: 'Kaspi',
       theme: ThemeData(
         useMaterial3: true,
-        scaffoldBackgroundColor: _pageBackground,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: _kaspiRed,
-          brightness: Brightness.light,
-        ).copyWith(
+        scaffoldBackgroundColor: _background,
+        colorScheme: ColorScheme.fromSeed(seedColor: _kaspiRed).copyWith(
           primary: _kaspiRed,
-          surface: Colors.white,
+          surface: _surface,
         ),
         textTheme: const TextTheme(
           headlineMedium: TextStyle(
-            fontSize: 30,
-            fontWeight: FontWeight.w800,
-            color: _textPrimary,
-            height: 1.05,
-          ),
-          titleLarge: TextStyle(
-            fontSize: 22,
-            fontWeight: FontWeight.w800,
-            color: _textPrimary,
-          ),
-          titleMedium: TextStyle(
-            fontSize: 16,
+            fontSize: 23,
             fontWeight: FontWeight.w700,
             color: _textPrimary,
           ),
-          bodyLarge: TextStyle(
+          titleLarge: TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.w700,
+            color: _textPrimary,
+          ),
+          titleMedium: TextStyle(
             fontSize: 15,
+            fontWeight: FontWeight.w600,
+            color: _textPrimary,
+          ),
+          bodyLarge: TextStyle(
+            fontSize: 14,
+            height: 1.35,
             color: _textSecondary,
-            height: 1.4,
           ),
           bodyMedium: TextStyle(
-            fontSize: 14,
+            fontSize: 13,
+            height: 1.35,
             color: _textSecondary,
-            height: 1.4,
           ),
           labelLarge: TextStyle(
-            fontSize: 14,
+            fontSize: 13,
             fontWeight: FontWeight.w700,
             color: _textPrimary,
           ),
           labelMedium: TextStyle(
-            fontSize: 12,
+            fontSize: 11,
             fontWeight: FontWeight.w600,
             color: _textSecondary,
           ),
         ),
       ),
-      home: const KaspiGovHomePage(),
+      home: const KaspiHomeScreen(),
     );
   }
 }
 
-class KaspiGovHomePage extends StatefulWidget {
-  const KaspiGovHomePage({super.key});
+class KaspiHomeScreen extends StatelessWidget {
+  const KaspiHomeScreen({super.key});
 
-  @override
-  State<KaspiGovHomePage> createState() => _KaspiGovHomePageState();
-}
-
-class _KaspiGovHomePageState extends State<KaspiGovHomePage> {
-  static const _categories = [
-    'Популярные',
-    'Документы',
-    'Транспорт',
-    'Семья',
-    'Бизнес',
-  ];
-
-  static const _overviewItems = [
-    _OverviewItem(
-      value: '12',
-      label: 'документов',
-      note: 'цифровой профиль',
-      icon: Icons.badge_outlined,
+  static const _promoSlides = [
+    _PromoSlide(
+      title: 'Туры\nв Турцию',
+      badge: '0-0-12',
+      colors: [Color(0xFF08A0F7), Color(0xFF2A65F6)],
+      accentColor: Color(0xFFFF6B3D),
+      icon: Icons.flight_takeoff_rounded,
     ),
-    _OverviewItem(
-      value: '03',
-      label: 'активных',
-      note: 'заявки и статусы',
-      icon: Icons.file_copy_outlined,
+    _PromoSlide(
+      title: 'Ноутбук облегчит\nработу',
+      badge: '0-0-12',
+      colors: [Color(0xFFB7D7FF), Color(0xFFF3B4EA)],
+      accentColor: Color(0xFFFF6B3D),
+      icon: Icons.laptop_mac_outlined,
     ),
-    _OverviewItem(
-      value: '2 450',
-      label: 'тенге',
-      note: 'платежи на сегодня',
+    _PromoSlide(
+      title: 'Платежи\nбез комиссии',
+      badge: 'Kaspi',
+      colors: [Color(0xFF9D5BFF), Color(0xFFFF6EA9)],
+      accentColor: Color(0xFFFFFFFF),
       icon: Icons.payments_outlined,
     ),
   ];
 
-  static const _services = [
-    _GovService(
-      title: 'Цифровые документы',
-      subtitle: 'Удостоверение, паспорт и водительские права в одном месте.',
-      badge: 'Топ',
-      icon: Icons.account_box_outlined,
-      accent: Color(0xFFFFE6E2),
-      categories: ['Популярные', 'Документы'],
+  static const _shortcuts = [
+    _HomeShortcut(
+      title: 'Магазин',
+      icon: Icons.shopping_cart_outlined,
     ),
-    _GovService(
-      title: 'Адресная справка',
-      subtitle: 'Скачать подтверждение регистрации без посещения ЦОН.',
-      badge: 'PDF',
-      icon: Icons.home_work_outlined,
-      accent: Color(0xFFE7F1FF),
-      categories: ['Популярные', 'Документы'],
+    _HomeShortcut(
+      title: 'Мой Банк',
+      icon: Icons.smartphone_outlined,
     ),
-    _GovService(
-      title: 'Штрафы и налоги',
-      subtitle: 'Проверить начисления и оплатить за пару касаний.',
-      badge: '24/7',
-      icon: Icons.receipt_long_outlined,
-      accent: Color(0xFFFFF1D8),
-      categories: ['Популярные', 'Транспорт'],
+    _HomeShortcut(
+      title: 'Платежи',
+      icon: Icons.account_balance_wallet_outlined,
     ),
-    _GovService(
-      title: 'История авто',
-      subtitle: 'Проверка регистрации, VIN и ограничений перед покупкой.',
-      badge: 'VIN',
+    _HomeShortcut(
+      title: 'Переводы',
+      icon: Icons.compare_arrows_rounded,
+    ),
+    _HomeShortcut(
+      title: 'Magnum',
+      icon: Icons.local_mall_outlined,
+      iconBackground: _kaspiRed,
+      iconColor: Colors.white,
+    ),
+    _HomeShortcut(
+      title: 'Travel',
+      icon: Icons.luggage_outlined,
+    ),
+    _HomeShortcut(
+      title: 'Госуслуги',
+      icon: Icons.apartment_outlined,
+      opensGovServices: true,
+    ),
+    _HomeShortcut(
+      title: 'Объявления',
+      icon: Icons.storefront_outlined,
+    ),
+  ];
+
+  static const _financeTiles = [
+    _FinanceTile(
+      title: 'Рассрочка 0-0-12',
+      subtitle: 'Покупки без переплаты',
+      badge: '0-0-12',
+      color: Color(0xFFFF6A2A),
+    ),
+    _FinanceTile(
+      title: 'Кредит наличными',
+      subtitle: 'до 2 млн тг',
+      badge: 'K',
+      color: Color(0xFF8CD320),
+    ),
+    _FinanceTile(
+      title: 'Увеличить лимит',
+      subtitle: 'до 500 000 тг',
+      badge: 'Red+',
+      color: Color(0xFFE33B2F),
+    ),
+    _FinanceTile(
+      title: 'Накопить на депозит',
+      subtitle: 'доход каждый месяц',
+      badge: 'D',
+      color: Color(0xFFFFC928),
+    ),
+  ];
+
+  static const _deals = [
+    _DealCard(
+      title: 'Смартфон',
+      badge: '0-0-12',
+      bonus: '5% Б',
+      color: Color(0xFFFFD6DE),
+      icon: Icons.smartphone_rounded,
+    ),
+    _DealCard(
+      title: 'Телевизор',
+      badge: '0-0-12',
+      bonus: '5% Б',
+      color: Color(0xFFD9E5FF),
+      icon: Icons.tv_rounded,
+    ),
+    _DealCard(
+      title: 'Подарки',
+      badge: '0-0-12',
+      bonus: '5% Б',
+      color: Color(0xFFFFE3D2),
+      icon: Icons.redeem_rounded,
+    ),
+    _DealCard(
+      title: 'Часы',
+      badge: '0-0-12',
+      bonus: '5% Б',
+      color: Color(0xFFE4F0FF),
+      icon: Icons.watch_outlined,
+    ),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return _PhoneFrame(
+      child: Scaffold(
+        body: SafeArea(
+          bottom: false,
+          child: Column(
+            children: [
+              Expanded(
+                child: CustomScrollView(
+                  physics: const BouncingScrollPhysics(),
+                  slivers: [
+                    SliverToBoxAdapter(
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 10, 16, 20),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const _HomeSearchRow(),
+                            const SizedBox(height: 14),
+                            SizedBox(
+                              height: 122,
+                              child: ListView.separated(
+                                scrollDirection: Axis.horizontal,
+                                itemCount: _promoSlides.length,
+                                separatorBuilder: (context, index) =>
+                                    const SizedBox(width: 10),
+                                itemBuilder: (context, index) => _PromoCard(
+                                  slide: _promoSlides[index],
+                                ),
+                              ),
+                            ),
+                            const SizedBox(height: 18),
+                            GridView.builder(
+                              shrinkWrap: true,
+                              physics: const NeverScrollableScrollPhysics(),
+                              itemCount: _shortcuts.length,
+                              gridDelegate:
+                                  const SliverGridDelegateWithFixedCrossAxisCount(
+                                crossAxisCount: 4,
+                                mainAxisSpacing: 18,
+                                crossAxisSpacing: 6,
+                                mainAxisExtent: 74,
+                              ),
+                              itemBuilder: (context, index) {
+                                final item = _shortcuts[index];
+                                return _ShortcutTile(
+                                  shortcut: item,
+                                  onTap: () {
+                                    if (item.opensGovServices) {
+                                      Navigator.of(context).push(
+                                        MaterialPageRoute<void>(
+                                          builder: (_) =>
+                                              const _EntrySplashScreen(
+                                            destination: GosuslugiScreen(),
+                                          ),
+                                        ),
+                                      );
+                                    }
+                                  },
+                                );
+                              },
+                            ),
+                            const SizedBox(height: 18),
+                            Container(
+                              padding: const EdgeInsets.all(14),
+                              decoration: BoxDecoration(
+                                color: _surface,
+                                borderRadius: BorderRadius.circular(20),
+                                border: Border.all(color: _border),
+                              ),
+                              child: GridView.builder(
+                                shrinkWrap: true,
+                                physics: const NeverScrollableScrollPhysics(),
+                                itemCount: _financeTiles.length,
+                                gridDelegate:
+                                    const SliverGridDelegateWithFixedCrossAxisCount(
+                                  crossAxisCount: 2,
+                                  mainAxisSpacing: 12,
+                                  crossAxisSpacing: 12,
+                                  mainAxisExtent: 72,
+                                ),
+                                itemBuilder: (context, index) {
+                                  return _FinanceTileCard(
+                                    tile: _financeTiles[index],
+                                  );
+                                },
+                              ),
+                            ),
+                            const SizedBox(height: 18),
+                            const _MainBanner(),
+                            const SizedBox(height: 18),
+                            Text(
+                              'Выгодно для вас',
+                              style: Theme.of(context).textTheme.titleLarge,
+                            ),
+                            const SizedBox(height: 12),
+                            SizedBox(
+                              height: 138,
+                              child: ListView.separated(
+                                scrollDirection: Axis.horizontal,
+                                itemCount: _deals.length,
+                                separatorBuilder: (context, index) =>
+                                    const SizedBox(width: 10),
+                                itemBuilder: (context, index) => _DealTile(
+                                  deal: _deals[index],
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const _BottomNavBar(selectedIndex: 0),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class GosuslugiScreen extends StatefulWidget {
+  const GosuslugiScreen({super.key});
+
+  @override
+  State<GosuslugiScreen> createState() => _GosuslugiScreenState();
+}
+
+class _GosuslugiScreenState extends State<GosuslugiScreen> {
+  static const _documentCards = [
+    _DocumentCardData(
+      title: 'Удостоверение\nличности',
+      color: Color(0xFFEAF7FF),
+      icon: Icons.credit_card_outlined,
+      opensIdentity: true,
+    ),
+    _DocumentCardData(
+      title: 'Водительские\nправа',
+      color: Color(0xFFFFEBE7),
+      icon: Icons.badge_outlined,
+    ),
+    _DocumentCardData(
+      title: 'Вид на\nжительство',
+      color: Color(0xFFEAF7E9),
+      icon: Icons.credit_card_outlined,
+    ),
+  ];
+
+  static const _allServices = [
+    _GovServiceItem(
+      title: 'Справки',
+      subtitle: 'Социальные, по недвижимости и медицинские',
+      icon: Icons.description_outlined,
+    ),
+    _GovServiceItem(
+      title: 'Прописка и снятие с прописки',
+      subtitle: 'По месту жительства',
+      icon: Icons.home_outlined,
+    ),
+    _GovServiceItem(
+      title: 'Пособия и выплаты',
+      subtitle: 'На ребенка, для многодетных, при потере работы',
+      icon: Icons.payments_outlined,
+    ),
+    _GovServiceItem(
+      title: 'Переоформление автомобиля',
+      subtitle: 'Покупка и продажа авто онлайн',
       icon: Icons.directions_car_outlined,
-      accent: Color(0xFFE6F7F1),
-      categories: ['Транспорт'],
     ),
-    _GovService(
-      title: 'Пособия на ребенка',
-      subtitle: 'Статусы выплат, заявления и семейные льготы.',
-      badge: 'Семья',
-      icon: Icons.child_care_outlined,
-      accent: Color(0xFFFFE9F5),
-      categories: ['Популярные', 'Семья'],
+    _GovServiceItem(
+      title: 'Справки по форме 250',
+      subtitle: 'Об активах и обязательствах',
+      icon: Icons.receipt_long_outlined,
     ),
-    _GovService(
-      title: 'Пенсионные выписки',
-      subtitle: 'ЕНПФ, взносы и начисления по периодам в одном экране.',
-      badge: 'ЕНПФ',
-      icon: Icons.query_stats_outlined,
-      accent: Color(0xFFE9EEFF),
-      categories: ['Документы', 'Семья'],
-    ),
-    _GovService(
-      title: 'Открытие ИП',
-      subtitle: 'Быстрый старт для малого бизнеса и самозанятых.',
-      badge: 'Бизнес',
-      icon: Icons.business_center_outlined,
-      accent: Color(0xFFEAF8E4),
-      categories: ['Бизнес'],
-    ),
-    _GovService(
-      title: 'Справка о несудимости',
-      subtitle: 'Подать запрос и получить готовый документ онлайн.',
-      badge: 'eGov',
-      icon: Icons.verified_user_outlined,
-      accent: Color(0xFFF0EBFF),
-      categories: ['Популярные', 'Документы'],
+    _GovServiceItem(
+      title: 'Замена водительских прав',
+      subtitle: 'Продлить или заменить права',
+      icon: Icons.drive_eta_outlined,
     ),
   ];
 
-  static const _reminders = [
-    _Reminder(
-      title: 'Налог на авто',
-      subtitle: 'Оплатить до 25 апреля, чтобы не получить пеню.',
-      action: 'Оплатить 18 420 ₸',
-      icon: Icons.local_taxi_outlined,
-      tint: Color(0xFFFFECE8),
-    ),
-    _Reminder(
-      title: 'Срок действия ЭЦП',
-      subtitle: 'Ключ истекает через 8 дней. Продлите заранее.',
-      action: 'Продлить ЭЦП',
-      icon: Icons.vpn_key_outlined,
-      tint: Color(0xFFEAF3FF),
-    ),
-  ];
-
-  static const _history = [
-    _HistoryItem(
-      title: 'Выписка по пенсионным взносам',
+  static const _applications = [
+    _GovApplicationItem(
+      title: 'Справка по форме 250',
       status: 'Готово',
-      time: '2 минуты назад',
-      icon: Icons.download_done_rounded,
+      date: 'Сегодня, 12:04',
       color: Color(0xFF2EBD85),
     ),
-    _HistoryItem(
-      title: 'Перерегистрация автомобиля',
+    _GovApplicationItem(
+      title: 'Переоформление автомобиля',
       status: 'На проверке',
-      time: 'Сегодня, 14:20',
-      icon: Icons.timelapse_rounded,
-      color: Color(0xFFF5A524),
+      date: 'Вчера, 18:40',
+      color: Color(0xFFF6A623),
     ),
-    _HistoryItem(
-      title: 'Справка о зарегистрированных правах',
-      status: 'Отправлено',
-      time: 'Вчера, 18:45',
-      icon: Icons.mark_email_read_outlined,
-      color: Color(0xFF4A6CF7),
+    _GovApplicationItem(
+      title: 'Пособия и выплаты',
+      status: 'Принято',
+      date: '02.04.2026',
+      color: Color(0xFF4F7AF7),
     ),
   ];
 
-  static const _bottomItems = [
-    _BottomItem(label: 'Главная', icon: Icons.home_rounded),
-    _BottomItem(label: 'Платежи', icon: Icons.credit_card_rounded),
-    _BottomItem(label: 'Маркет', icon: Icons.shopping_bag_outlined),
-    _BottomItem(label: 'Госуслуги', icon: Icons.apartment_rounded),
-    _BottomItem(label: 'Профиль', icon: Icons.person_outline_rounded),
+  int _tabIndex = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return _PhoneFrame(
+      child: Scaffold(
+        body: SafeArea(
+          bottom: false,
+          child: Column(
+            children: [
+              Expanded(
+                child: CustomScrollView(
+                  physics: const BouncingScrollPhysics(),
+                  slivers: [
+                    SliverToBoxAdapter(
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 10, 16, 20),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            _GovHeader(
+                              onBack: () => Navigator.of(context).pop(),
+                            ),
+                            const SizedBox(height: 18),
+                            _GovTabs(
+                              selectedIndex: _tabIndex,
+                              onSelected: (index) {
+                                setState(() {
+                                  _tabIndex = index;
+                                });
+                              },
+                            ),
+                            const SizedBox(height: 16),
+                            const _GovSearchBar(),
+                            const SizedBox(height: 16),
+                            if (_tabIndex == 0) ...[
+                              Container(
+                                padding: const EdgeInsets.all(14),
+                                decoration: BoxDecoration(
+                                  color: _surface,
+                                  borderRadius: BorderRadius.circular(20),
+                                  border: Border.all(color: _border),
+                                ),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    SizedBox(
+                                      height: 132,
+                                      child: ListView.separated(
+                                        scrollDirection: Axis.horizontal,
+                                        itemCount: _documentCards.length,
+                                        separatorBuilder: (context, index) =>
+                                            const SizedBox(width: 12),
+                                        itemBuilder: (context, index) {
+                                          final item = _documentCards[index];
+                                          return _DocumentPreviewCard(
+                                            item: item,
+                                            onTap: item.opensIdentity
+                                                ? () {
+                                                    Navigator.of(context).push(
+                                                      MaterialPageRoute<void>(
+                                                        builder: (_) =>
+                                                            const _EntrySplashScreen(
+                                                          destination:
+                                                              IdentityDocumentScreen(),
+                                                        ),
+                                                      ),
+                                                    );
+                                                  }
+                                                : null,
+                                          );
+                                        },
+                                      ),
+                                    ),
+                                    const SizedBox(height: 14),
+                                    const Row(
+                                      children: [
+                                        Text(
+                                          'Все документы',
+                                          style: TextStyle(
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.w700,
+                                            color: _linkBlue,
+                                          ),
+                                        ),
+                                        Spacer(),
+                                        Icon(
+                                          Icons.chevron_right_rounded,
+                                          color: _linkBlue,
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              const SizedBox(height: 16),
+                              Container(
+                                decoration: BoxDecoration(
+                                  color: _surface,
+                                  borderRadius: BorderRadius.circular(20),
+                                  border: Border.all(color: _border),
+                                ),
+                                child: Column(
+                                  children: List.generate(
+                                    _allServices.length,
+                                    (index) => _GovServiceRow(
+                                      item: _allServices[index],
+                                      showDivider: index != _allServices.length - 1,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ] else ...[
+                              Container(
+                                decoration: BoxDecoration(
+                                  color: _surface,
+                                  borderRadius: BorderRadius.circular(20),
+                                  border: Border.all(color: _border),
+                                ),
+                                child: Column(
+                                  children: List.generate(
+                                    _applications.length,
+                                    (index) => _ApplicationRow(
+                                      item: _applications[index],
+                                      showDivider:
+                                          index != _applications.length - 1,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const _BottomNavBar(selectedIndex: 3),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class IdentityDocumentScreen extends StatefulWidget {
+  const IdentityDocumentScreen({super.key});
+
+  @override
+  State<IdentityDocumentScreen> createState() => _IdentityDocumentScreenState();
+}
+
+class _IdentityDocumentScreenState extends State<IdentityDocumentScreen> {
+  int _tabIndex = 0;
+
+  static const _details = [
+    _IdentityDetail(label: 'Фамилия', value: 'ТУРГИНБАЙ'),
+    _IdentityDetail(label: 'Имя', value: 'БЕКЗАТ'),
+    _IdentityDetail(label: 'Отчество', value: 'АСАНУЛЫ'),
+    _IdentityDetail(label: 'Дата рождения', value: '26.11.2006'),
+    _IdentityDetail(label: 'ЖСН / ИИН', value: '061126501268'),
+    _IdentityDetail(label: 'Номер документа', value: '053938705'),
+    _IdentityDetail(label: 'Регион', value: 'ТУРКИСТАН ОБЛЫСЫ'),
+    _IdentityDetail(
+      label: 'Кем выдан',
+      value: 'КР ІШКІ ІСТЕР МИНИСТРЛІГІ',
+    ),
+    _IdentityDetail(label: 'Срок действия', value: '02.08.2023 - 01.08.2033'),
+    _IdentityDetail(label: 'PDF файл', value: _identityPdfName),
   ];
 
-  int _selectedCategoryIndex = 0;
-  int _selectedBottomIndex = 3;
+  @override
+  Widget build(BuildContext context) {
+    return _PhoneFrame(
+      child: Scaffold(
+        body: SafeArea(
+          bottom: false,
+          child: Column(
+            children: [
+              Expanded(
+                child: CustomScrollView(
+                  physics: const BouncingScrollPhysics(),
+                  slivers: [
+                    SliverToBoxAdapter(
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 10, 16, 24),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            _GovHeader(
+                              title: 'Удостоверение личности',
+                              onBack: () => Navigator.of(context).pop(),
+                            ),
+                            const SizedBox(height: 18),
+                            _IdentityTabs(
+                              selectedIndex: _tabIndex,
+                              onSelected: (index) {
+                                setState(() {
+                                  _tabIndex = index;
+                                });
+                              },
+                            ),
+                            const SizedBox(height: 20),
+                            if (_tabIndex == 0)
+                              const _IdentityDocumentCard()
+                            else
+                              _IdentityDetailsCard(details: _details),
+                            const SizedBox(height: 24),
+                            const _PrimaryActionButton(
+                              label: 'Предъявить документ',
+                              icon: Icons.qr_code_2_rounded,
+                            ),
+                            const SizedBox(height: 12),
+                            const _SecondaryActionButton(
+                              label: 'Отправить документ',
+                              icon: Icons.ios_share_outlined,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
 
-  List<_GovService> get _filteredServices {
-    final selectedCategory = _categories[_selectedCategoryIndex];
-    if (selectedCategory == 'Популярные') {
-      return _services
-          .where((service) => service.categories.contains('Популярные'))
-          .toList();
-    }
+class _EntrySplashScreen extends StatefulWidget {
+  const _EntrySplashScreen({
+    required this.destination,
+  });
 
-    return _services
-        .where((service) => service.categories.contains(selectedCategory))
-        .toList();
+  final Widget destination;
+
+  @override
+  State<_EntrySplashScreen> createState() => _EntrySplashScreenState();
+}
+
+class _EntrySplashScreenState extends State<_EntrySplashScreen>
+{
+  @override
+  void initState() {
+    super.initState();
+    Future<void>.delayed(_entrySplashDuration, () {
+      if (!mounted) {
+        return;
+      }
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute<void>(
+          builder: (_) => widget.destination,
+        ),
+      );
+    });
   }
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final showFrame = constraints.maxWidth >= 720;
-        final phoneRadius = showFrame ? 34.0 : 0.0;
-        final page = Container(
-          color: Colors.white,
-          child: Column(
-            children: [
-              Expanded(
-                child: DecoratedBox(
-                  decoration: const BoxDecoration(color: _pageBackground),
-                  child: Stack(
-                    children: [
-                      const Positioned(
-                        top: -90,
-                        right: -70,
-                        child: _GlowCircle(
-                          size: 240,
-                          color: Color(0x18E53935),
-                        ),
-                      ),
-                      const Positioned(
-                        top: 300,
-                        left: -60,
-                        child: _GlowCircle(
-                          size: 200,
-                          color: Color(0x10E53935),
-                        ),
-                      ),
-                      const Positioned(
-                        bottom: 100,
-                        right: -50,
-                        child: _GlowCircle(
-                          size: 180,
-                          color: Color(0x120F172A),
-                        ),
-                      ),
-                      ListView(
-                        physics: const BouncingScrollPhysics(),
-                        padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
-                        children: [
-                          const _StatusBar(),
-                          const SizedBox(height: 16),
-                          _HeroCard(theme: theme),
-                          const SizedBox(height: 16),
-                          _SearchField(theme: theme),
-                          const SizedBox(height: 18),
-                          Row(
-                            children: _overviewItems
-                                .map(
-                                  (item) => Expanded(
-                                    child: Padding(
-                                      padding: EdgeInsets.only(
-                                        right: item == _overviewItems.last ? 0 : 10,
-                                      ),
-                                      child: _OverviewCard(item: item),
-                                    ),
-                                  ),
-                                )
-                                .toList(),
-                          ),
-                          const SizedBox(height: 28),
-                          _SectionHeader(
-                            title: 'Категории',
-                            trailing: '5 разделов',
-                            theme: theme,
-                          ),
-                          const SizedBox(height: 12),
-                          SingleChildScrollView(
-                            scrollDirection: Axis.horizontal,
-                            child: Row(
-                              children: List.generate(
-                                _categories.length,
-                                (index) => Padding(
-                                  padding: EdgeInsets.only(
-                                    right: index == _categories.length - 1 ? 0 : 10,
-                                  ),
-                                  child: _CategoryChip(
-                                    label: _categories[index],
-                                    selected: _selectedCategoryIndex == index,
-                                    onTap: () {
-                                      setState(() {
-                                        _selectedCategoryIndex = index;
-                                      });
-                                    },
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                          const SizedBox(height: 20),
-                          _SectionHeader(
-                            title: 'Сервисы',
-                            trailing: '${_filteredServices.length} доступно',
-                            theme: theme,
-                          ),
-                          const SizedBox(height: 12),
-                          AnimatedSwitcher(
-                            duration: const Duration(milliseconds: 260),
-                            child: GridView.builder(
-                              key: ValueKey(_categories[_selectedCategoryIndex]),
-                              shrinkWrap: true,
-                              physics: const NeverScrollableScrollPhysics(),
-                              itemCount: _filteredServices.length,
-                              gridDelegate:
-                                  const SliverGridDelegateWithFixedCrossAxisCount(
-                                crossAxisCount: 2,
-                                mainAxisSpacing: 12,
-                                crossAxisSpacing: 12,
-                                mainAxisExtent: 236,
-                              ),
-                              itemBuilder: (context, index) {
-                                return _ServiceCard(service: _filteredServices[index]);
-                              },
-                            ),
-                          ),
-                          const SizedBox(height: 28),
-                          _SectionHeader(
-                            title: 'Ближайшие действия',
-                            trailing: '2 напоминания',
-                            theme: theme,
-                          ),
-                          const SizedBox(height: 12),
-                          ..._reminders.map(
-                            (reminder) => Padding(
-                              padding: EdgeInsets.only(
-                                bottom: reminder == _reminders.last ? 0 : 12,
-                              ),
-                              child: _ReminderCard(reminder: reminder),
-                            ),
-                          ),
-                          const SizedBox(height: 28),
-                          _SectionHeader(
-                            title: 'История заявок',
-                            trailing: 'Все статусы',
-                            theme: theme,
-                          ),
-                          const SizedBox(height: 12),
-                          Container(
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(28),
-                              border: Border.all(color: _cardBorder),
-                              boxShadow: const [
-                                BoxShadow(
-                                  color: Color(0x0D101828),
-                                  blurRadius: 26,
-                                  offset: Offset(0, 12),
-                                ),
-                              ],
-                            ),
-                            child: Column(
-                              children: List.generate(
-                                _history.length,
-                                (index) => _HistoryTile(
-                                  item: _history[index],
-                                  showDivider: index != _history.length - 1,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
+    return _PhoneFrame(
+      child: Scaffold(
+        backgroundColor: Colors.white,
+        body: SafeArea(
+          child: Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                SizedBox(
+                  width: 320,
+                  height: 320,
+                  child: Image.asset(
+                    _egovKaspiSplashAsset,
+                    fit: BoxFit.contain,
+                    alignment: Alignment.center,
                   ),
                 ),
-              ),
-              _BottomBar(
-                items: _bottomItems,
-                selectedIndex: _selectedBottomIndex,
-                onSelect: (index) {
-                  setState(() {
-                    _selectedBottomIndex = index;
-                  });
-                },
-              ),
-            ],
+              ],
+            ),
           ),
-        );
+        ),
+      ),
+    );
+  }
+}
 
-        return Scaffold(
-          body: SafeArea(
-            bottom: false,
-            child: Center(
-              child: Padding(
-                padding: EdgeInsets.all(showFrame ? 24 : 0),
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(
-                    maxWidth: showFrame ? 430 : double.infinity,
-                  ),
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(phoneRadius),
-                      boxShadow: showFrame
-                          ? const [
-                              BoxShadow(
-                                color: Color(0x1A0F172A),
-                                blurRadius: 42,
-                                offset: Offset(0, 24),
-                              ),
-                            ]
-                          : const [],
-                    ),
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(phoneRadius),
-                      child: page,
-                    ),
-                  ),
+class _PhoneFrame extends StatelessWidget {
+  const _PhoneFrame({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final framed = constraints.maxWidth >= 720;
+        final radius = framed ? 30.0 : 0.0;
+
+        return Center(
+          child: Padding(
+            padding: EdgeInsets.all(framed ? 24 : 0),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                maxWidth: framed ? 430 : double.infinity,
+              ),
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(radius),
+                  boxShadow: framed
+                      ? const [
+                          BoxShadow(
+                            color: Color(0x19000000),
+                            blurRadius: 32,
+                            offset: Offset(0, 18),
+                          ),
+                        ]
+                      : const [],
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(radius),
+                  child: child,
                 ),
               ),
             ),
@@ -464,191 +739,277 @@ class _KaspiGovHomePageState extends State<KaspiGovHomePage> {
   }
 }
 
-class _StatusBar extends StatelessWidget {
-  const _StatusBar();
+class _HomeSearchRow extends StatelessWidget {
+  const _HomeSearchRow();
 
   @override
   Widget build(BuildContext context) {
     return Row(
-      children: const [
-        Text(
-          '9:41',
-          style: TextStyle(
-            fontSize: 13,
-            fontWeight: FontWeight.w700,
-            color: _textPrimary,
+      children: [
+        Expanded(
+          child: Container(
+            height: 44,
+            padding: const EdgeInsets.symmetric(horizontal: 14),
+            decoration: BoxDecoration(
+              color: _surface,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: _border),
+            ),
+            child: const Row(
+              children: [
+                Icon(Icons.search_rounded, size: 20, color: _textSecondary),
+                SizedBox(width: 10),
+                Text(
+                  'Поиск по Kaspi.kz',
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
+                    color: _textSecondary,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
-        Spacer(),
-        Icon(Icons.signal_cellular_alt_rounded, size: 18, color: _textPrimary),
-        SizedBox(width: 4),
-        Icon(Icons.wifi_rounded, size: 18, color: _textPrimary),
-        SizedBox(width: 4),
-        Icon(Icons.battery_full_rounded, size: 18, color: _textPrimary),
+        const SizedBox(width: 10),
+        Container(
+          height: 44,
+          width: 44,
+          decoration: BoxDecoration(
+            color: _surface,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: _border),
+          ),
+          alignment: Alignment.center,
+          child: const Icon(
+            Icons.shopping_cart_outlined,
+            color: _textSecondary,
+          ),
+        ),
       ],
     );
   }
 }
 
-class _HeroCard extends StatelessWidget {
-  const _HeroCard({required this.theme});
+class _PromoCard extends StatelessWidget {
+  const _PromoCard({required this.slide});
 
-  final ThemeData theme;
+  final _PromoSlide slide;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.fromLTRB(22, 22, 22, 24),
+      width: 182,
+      padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(32),
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            Color(0xFFFF6359),
-            Color(0xFFE53935),
-          ],
-        ),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x26E53935),
-            blurRadius: 34,
-            offset: Offset(0, 18),
-          ),
-        ],
+        gradient: LinearGradient(colors: slide.colors),
+        borderRadius: BorderRadius.circular(18),
       ),
       child: Stack(
         children: [
           Positioned(
-            top: -12,
-            right: -10,
-            child: Container(
-              height: 120,
-              width: 120,
-              decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.12),
-                shape: BoxShape.circle,
-              ),
-            ),
-          ),
-          Positioned(
-            bottom: -34,
-            right: 38,
-            child: Container(
-              height: 88,
-              width: 88,
-              decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.1),
-                shape: BoxShape.circle,
-              ),
+            right: -4,
+            bottom: -4,
+            child: Icon(
+              slide.icon,
+              size: 72,
+              color: Colors.white.withValues(alpha: 0.34),
             ),
           ),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 8,
-                    ),
-                    decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.18),
-                      borderRadius: BorderRadius.circular(999),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: const [
-                        Icon(Icons.apps_rounded, size: 16, color: Colors.white),
-                        SizedBox(width: 8),
-                        Text(
-                          'Kaspi.kz',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 13,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const Spacer(),
-                  const _HeroIcon(icon: Icons.notifications_none_rounded),
-                  const SizedBox(width: 10),
-                  const _HeroAvatar(),
-                ],
-              ),
-              const SizedBox(height: 26),
               Text(
-                'Госуслуги',
-                style: theme.textTheme.headlineMedium?.copyWith(
+                slide.title,
+                style: const TextStyle(
+                  fontSize: 16,
+                  height: 1.05,
+                  fontWeight: FontWeight.w700,
                   color: Colors.white,
-                  fontSize: 34,
                 ),
               ),
-              const SizedBox(height: 10),
+              const Spacer(),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+                decoration: BoxDecoration(
+                  color: slide.accentColor,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Text(
+                  slide.badge,
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    color: slide.accentColor == Colors.white
+                        ? _kaspiRed
+                        : Colors.white,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ShortcutTile extends StatelessWidget {
+  const _ShortcutTile({
+    required this.shortcut,
+    required this.onTap,
+  });
+
+  final _HomeShortcut shortcut;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Column(
+        children: [
+          Container(
+            height: 40,
+            width: 40,
+            decoration: BoxDecoration(
+              color: shortcut.iconBackground ?? Colors.transparent,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            alignment: Alignment.center,
+            child: Icon(
+              shortcut.icon,
+              size: 26,
+              color: shortcut.iconColor ?? _kaspiRed,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            shortcut.title,
+            textAlign: TextAlign.center,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              fontSize: 11,
+              height: 1.1,
+              fontWeight: FontWeight.w500,
+              color: _textPrimary,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _FinanceTileCard extends StatelessWidget {
+  const _FinanceTileCard({required this.tile});
+
+  final _FinanceTile tile;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Container(
+          width: 44,
+          decoration: BoxDecoration(
+            color: tile.color,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          alignment: Alignment.center,
+          child: Text(
+            tile.badge,
+            style: const TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w700,
+              color: Colors.white,
+            ),
+          ),
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
               Text(
-                'Справки, документы и выплаты в одном разделе. Быстрая подача заявок и прозрачные статусы без визита в ЦОН.',
-                style: theme.textTheme.bodyLarge?.copyWith(
-                  color: Colors.white.withValues(alpha: 0.9),
+                tile.title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                  color: _textPrimary,
                 ),
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: 2),
+              Text(
+                tile.subtitle,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  fontSize: 12,
+                  color: _textSecondary,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _MainBanner extends StatelessWidget {
+  const _MainBanner();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: 140,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(22),
+        gradient: const LinearGradient(
+          colors: [Color(0xFF0C58D4), Color(0xFF59B9FF)],
+        ),
+      ),
+      child: Stack(
+        children: [
+          Positioned(
+            right: -6,
+            bottom: -4,
+            child: Icon(
+              Icons.sports_esports_rounded,
+              size: 96,
+              color: Colors.white.withValues(alpha: 0.2),
+            ),
+          ),
+          const Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Геймплей\nбез границ',
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w700,
+                  height: 1.05,
+                  color: Colors.white,
+                ),
+              ),
+              Spacer(),
               Row(
                 children: [
-                  Expanded(
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(vertical: 14),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(18),
-                      ),
-                      child: const Center(
-                        child: Text(
-                          'Открыть профиль',
-                          style: TextStyle(
-                            color: _textPrimary,
-                            fontSize: 14,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 14,
-                      vertical: 12,
-                    ),
-                    decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.16),
-                      borderRadius: BorderRadius.circular(18),
-                    ),
-                    child: const Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          '24/7',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 16,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-                        SizedBox(height: 2),
-                        Text(
-                          'доступ',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+                  _Dot(active: true),
+                  SizedBox(width: 6),
+                  _Dot(),
+                  SizedBox(width: 6),
+                  _Dot(),
+                  SizedBox(width: 6),
+                  _Dot(),
+                  SizedBox(width: 6),
+                  _Dot(),
                 ],
               ),
             ],
@@ -659,143 +1020,94 @@ class _HeroCard extends StatelessWidget {
   }
 }
 
-class _HeroIcon extends StatelessWidget {
-  const _HeroIcon({required this.icon});
+class _Dot extends StatelessWidget {
+  const _Dot({this.active = false});
 
-  final IconData icon;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: 42,
-      width: 42,
-      decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.18),
-        borderRadius: BorderRadius.circular(14),
-      ),
-      child: Icon(icon, color: Colors.white),
-    );
-  }
-}
-
-class _HeroAvatar extends StatelessWidget {
-  const _HeroAvatar();
+  final bool active;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 42,
-      width: 42,
+      height: 7,
+      width: 7,
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.18),
-        borderRadius: BorderRadius.circular(14),
-      ),
-      child: const Center(
-        child: Text(
-          'BK',
-          style: TextStyle(
-            color: Colors.white,
-            fontWeight: FontWeight.w700,
-            fontSize: 13,
-          ),
-        ),
+        color: active ? Colors.white : Colors.white.withValues(alpha: 0.45),
+        shape: BoxShape.circle,
       ),
     );
   }
 }
 
-class _SearchField extends StatelessWidget {
-  const _SearchField({required this.theme});
+class _DealTile extends StatelessWidget {
+  const _DealTile({required this.deal});
 
-  final ThemeData theme;
+  final _DealCard deal;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+      width: 100,
+      padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: _cardBorder),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x0D101828),
-            blurRadius: 22,
-            offset: Offset(0, 10),
-          ),
-        ],
-      ),
-      child: Row(
-        children: [
-          const Icon(Icons.search_rounded, color: _textSecondary),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Text(
-              'Поиск справок, статусов и платежей',
-              style: theme.textTheme.bodyLarge,
-            ),
-          ),
-          Container(
-            height: 34,
-            width: 34,
-            decoration: BoxDecoration(
-              color: _kaspiRedSoft,
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: const Icon(
-              Icons.tune_rounded,
-              color: _kaspiRed,
-              size: 20,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _OverviewCard extends StatelessWidget {
-  const _OverviewCard({required this.item});
-
-  final _OverviewItem item;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: _cardBorder),
+        color: _surface,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: _border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            height: 36,
-            width: 36,
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
             decoration: BoxDecoration(
-              color: _kaspiRedSoft,
-              borderRadius: BorderRadius.circular(12),
+              color: const Color(0xFFFF6A2A),
+              borderRadius: BorderRadius.circular(10),
             ),
-            child: Icon(item.icon, color: _kaspiRed, size: 20),
+            child: Text(
+              deal.badge,
+              style: const TextStyle(
+                fontSize: 10,
+                fontWeight: FontWeight.w700,
+                color: Colors.white,
+              ),
+            ),
           ),
-          const SizedBox(height: 14),
-          Text(
-            item.value,
-            style: theme.textTheme.titleLarge?.copyWith(fontSize: 24),
+          const SizedBox(height: 6),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            decoration: BoxDecoration(
+              color: const Color(0xFF8BD625),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Text(
+              deal.bonus,
+              style: const TextStyle(
+                fontSize: 10,
+                fontWeight: FontWeight.w700,
+                color: Colors.white,
+              ),
+            ),
           ),
-          const SizedBox(height: 4),
-          Text(
-            item.label,
-            style: theme.textTheme.labelLarge?.copyWith(fontSize: 13),
+          const SizedBox(height: 10),
+          Expanded(
+            child: Container(
+              decoration: BoxDecoration(
+                color: deal.color,
+                borderRadius: BorderRadius.circular(14),
+              ),
+              alignment: Alignment.center,
+              child: Icon(deal.icon, size: 38, color: _textPrimary),
+            ),
           ),
-          const SizedBox(height: 2),
+          const SizedBox(height: 8),
           Text(
-            item.note,
-            style: theme.textTheme.labelMedium,
+            deal.title,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: _textPrimary,
+            ),
           ),
         ],
       ),
@@ -803,27 +1115,66 @@ class _OverviewCard extends StatelessWidget {
   }
 }
 
-class _SectionHeader extends StatelessWidget {
-  const _SectionHeader({
-    required this.title,
-    required this.trailing,
-    required this.theme,
+class _GovHeader extends StatelessWidget {
+  const _GovHeader({
+    required this.onBack,
+    this.title = 'Госуслуги',
   });
 
+  final VoidCallback onBack;
   final String title;
-  final String trailing;
-  final ThemeData theme;
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      alignment: Alignment.center,
+      children: [
+        Align(
+          alignment: Alignment.centerLeft,
+          child: GestureDetector(
+            onTap: onBack,
+            child: const Icon(
+              Icons.arrow_back_ios_new_rounded,
+              size: 18,
+              color: _textPrimary,
+            ),
+          ),
+        ),
+        Text(
+          title,
+          style: Theme.of(context).textTheme.titleLarge,
+        ),
+      ],
+    );
+  }
+}
+
+class _GovTabs extends StatelessWidget {
+  const _GovTabs({
+    required this.selectedIndex,
+    required this.onSelected,
+  });
+
+  final int selectedIndex;
+  final ValueChanged<int> onSelected;
 
   @override
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Text(title, style: theme.textTheme.titleLarge),
-        const Spacer(),
-        Text(
-          trailing,
-          style: theme.textTheme.labelMedium?.copyWith(
-            color: const Color(0xFF8B92A2),
+        Expanded(
+          child: _GovTabButton(
+            label: 'Все услуги',
+            selected: selectedIndex == 0,
+            onTap: () => onSelected(0),
+          ),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: _GovTabButton(
+            label: 'Мои заявки',
+            selected: selectedIndex == 1,
+            onTap: () => onSelected(1),
           ),
         ),
       ],
@@ -831,8 +1182,86 @@ class _SectionHeader extends StatelessWidget {
   }
 }
 
-class _CategoryChip extends StatelessWidget {
-  const _CategoryChip({
+class _GovTabButton extends StatelessWidget {
+  const _GovTabButton({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Column(
+        children: [
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: 15,
+              fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+              color: selected ? _textPrimary : _textSecondary,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Container(
+            height: 2.5,
+            decoration: BoxDecoration(
+              color: selected ? _kaspiRed : Colors.transparent,
+              borderRadius: BorderRadius.circular(999),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _IdentityTabs extends StatelessWidget {
+  const _IdentityTabs({
+    required this.selectedIndex,
+    required this.onSelected,
+  });
+
+  final int selectedIndex;
+  final ValueChanged<int> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF2F3F5),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: _IdentityTabPill(
+              label: 'Документ',
+              selected: selectedIndex == 0,
+              onTap: () => onSelected(0),
+            ),
+          ),
+          Expanded(
+            child: _IdentityTabPill(
+              label: 'Реквизиты',
+              selected: selectedIndex == 1,
+              onTap: () => onSelected(1),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _IdentityTabPill extends StatelessWidget {
+  const _IdentityTabPill({
     required this.label,
     required this.selected,
     required this.onTap,
@@ -847,31 +1276,19 @@ class _CategoryChip extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: AnimatedContainer(
-        duration: const Duration(milliseconds: 180),
-        curve: Curves.easeOut,
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        duration: const Duration(milliseconds: 150),
+        padding: const EdgeInsets.symmetric(vertical: 10),
         decoration: BoxDecoration(
-          color: selected ? _kaspiRed : Colors.white,
-          borderRadius: BorderRadius.circular(18),
-          border: Border.all(
-            color: selected ? _kaspiRed : _cardBorder,
-          ),
-          boxShadow: selected
-              ? const [
-                  BoxShadow(
-                    color: Color(0x1FE53935),
-                    blurRadius: 18,
-                    offset: Offset(0, 8),
-                  ),
-                ]
-              : const [],
+          color: selected ? _surface : Colors.transparent,
+          borderRadius: BorderRadius.circular(12),
         ),
+        alignment: Alignment.center,
         child: Text(
           label,
           style: TextStyle(
             fontSize: 14,
-            fontWeight: FontWeight.w700,
-            color: selected ? Colors.white : _textPrimary,
+            fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+            color: _textPrimary,
           ),
         ),
       ),
@@ -879,154 +1296,29 @@ class _CategoryChip extends StatelessWidget {
   }
 }
 
-class _ServiceCard extends StatelessWidget {
-  const _ServiceCard({required this.service});
-
-  final _GovService service;
+class _GovSearchBar extends StatelessWidget {
+  const _GovSearchBar();
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
     return Container(
-      padding: const EdgeInsets.all(18),
+      height: 44,
+      padding: const EdgeInsets.symmetric(horizontal: 14),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(26),
-        border: Border.all(color: _cardBorder),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x0A101828),
-            blurRadius: 20,
-            offset: Offset(0, 12),
-          ),
-        ],
+        color: _surface,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: _border),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: const Row(
         children: [
-          Row(
-            children: [
-              Container(
-                height: 44,
-                width: 44,
-                decoration: BoxDecoration(
-                  color: service.accent,
-                  borderRadius: BorderRadius.circular(14),
-                ),
-                child: Icon(service.icon, color: _textPrimary, size: 22),
-              ),
-              const Spacer(),
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 6,
-                ),
-                decoration: BoxDecoration(
-                  color: const Color(0xFFF6F7FA),
-                  borderRadius: BorderRadius.circular(999),
-                ),
-                child: Text(
-                  service.badge,
-                  style: theme.textTheme.labelMedium?.copyWith(
-                    color: _textPrimary,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const Spacer(),
+          Icon(Icons.search_rounded, size: 20, color: _textSecondary),
+          SizedBox(width: 10),
           Text(
-            service.title,
-            style: theme.textTheme.titleMedium,
-          ),
-          const SizedBox(height: 8),
-          Text(
-            service.subtitle,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: theme.textTheme.bodyMedium,
-          ),
-          const SizedBox(height: 14),
-          Row(
-            children: [
-              Text(
-                'Подробнее',
-                style: theme.textTheme.labelLarge?.copyWith(color: _kaspiRed),
-              ),
-              const Spacer(),
-              const Icon(
-                Icons.arrow_forward_rounded,
-                color: _kaspiRed,
-                size: 18,
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _ReminderCard extends StatelessWidget {
-  const _ReminderCard({required this.reminder});
-
-  final _Reminder reminder;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
-    return Container(
-      padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(26),
-        border: Border.all(color: _cardBorder),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            height: 48,
-            width: 48,
-            decoration: BoxDecoration(
-              color: reminder.tint,
-              borderRadius: BorderRadius.circular(16),
-            ),
-            child: Icon(reminder.icon, color: _textPrimary),
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  reminder.title,
-                  style: theme.textTheme.titleMedium,
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  reminder.subtitle,
-                  style: theme.textTheme.bodyMedium,
-                ),
-                const SizedBox(height: 12),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 10,
-                  ),
-                  decoration: BoxDecoration(
-                    color: reminder.tint,
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                  child: Text(
-                    reminder.action,
-                    style: theme.textTheme.labelLarge?.copyWith(fontSize: 13),
-                  ),
-                ),
-              ],
+            'Поиск по госуслугам',
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w500,
+              color: _textSecondary,
             ),
           ),
         ],
@@ -1035,67 +1327,110 @@ class _ReminderCard extends StatelessWidget {
   }
 }
 
-class _HistoryTile extends StatelessWidget {
-  const _HistoryTile({
+class _DocumentPreviewCard extends StatelessWidget {
+  const _DocumentPreviewCard({
+    required this.item,
+    this.onTap,
+  });
+
+  final _DocumentCardData item;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: 138,
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          color: const Color(0xFFF9F9FB),
+          borderRadius: BorderRadius.circular(18),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              height: 44,
+              width: 64,
+              decoration: BoxDecoration(
+                color: item.color,
+                borderRadius: BorderRadius.circular(10),
+              ),
+              alignment: Alignment.center,
+              child: Icon(item.icon, color: _kaspiRed, size: 24),
+            ),
+            const Spacer(),
+            Text(
+              item.title,
+              style: const TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w500,
+                color: _textPrimary,
+                height: 1.15,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _GovServiceRow extends StatelessWidget {
+  const _GovServiceRow({
     required this.item,
     required this.showDivider,
   });
 
-  final _HistoryItem item;
+  final _GovServiceItem item;
   final bool showDivider;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.all(18),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
           child: Row(
             children: [
               Container(
-                height: 44,
-                width: 44,
+                height: 38,
+                width: 38,
                 decoration: BoxDecoration(
-                  color: item.color.withValues(alpha: 0.14),
-                  borderRadius: BorderRadius.circular(14),
+                  color: _kaspiRedSoft,
+                  borderRadius: BorderRadius.circular(12),
                 ),
-                child: Icon(item.icon, color: item.color),
+                alignment: Alignment.center,
+                child: Icon(item.icon, color: _kaspiRed, size: 21),
               ),
-              const SizedBox(width: 14),
+              const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       item.title,
-                      style: theme.textTheme.titleMedium,
+                      style: const TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600,
+                        color: _textPrimary,
+                      ),
                     ),
-                    const SizedBox(height: 4),
+                    const SizedBox(height: 3),
                     Text(
-                      item.time,
-                      style: theme.textTheme.labelMedium,
+                      item.subtitle,
+                      style: const TextStyle(
+                        fontSize: 12,
+                        color: _textSecondary,
+                      ),
                     ),
                   ],
                 ),
               ),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Text(
-                    item.status,
-                    style: theme.textTheme.labelLarge?.copyWith(
-                      color: item.color,
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  const Icon(
-                    Icons.arrow_outward_rounded,
-                    size: 18,
-                    color: _textSecondary,
-                  ),
-                ],
+              const Icon(
+                Icons.chevron_right_rounded,
+                color: Color(0xFFC6C9D0),
               ),
             ],
           ),
@@ -1103,75 +1438,114 @@ class _HistoryTile extends StatelessWidget {
         if (showDivider)
           const Divider(
             height: 1,
-            color: _cardBorder,
-            indent: 18,
-            endIndent: 18,
+            indent: 14,
+            endIndent: 14,
+            color: _border,
           ),
       ],
     );
   }
 }
 
-class _BottomBar extends StatelessWidget {
-  const _BottomBar({
-    required this.items,
-    required this.selectedIndex,
-    required this.onSelect,
+class _ApplicationRow extends StatelessWidget {
+  const _ApplicationRow({
+    required this.item,
+    required this.showDivider,
   });
 
-  final List<_BottomItem> items;
-  final int selectedIndex;
-  final ValueChanged<int> onSelect;
+  final _GovApplicationItem item;
+  final bool showDivider;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.fromLTRB(14, 12, 14, 20),
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        border: Border(top: BorderSide(color: _cardBorder)),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: List.generate(
-          items.length,
-          (index) => Expanded(
-            child: GestureDetector(
-              onTap: () => onSelect(index),
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 180),
-                curve: Curves.easeOut,
-                padding: const EdgeInsets.symmetric(vertical: 8),
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+          child: Row(
+            children: [
+              Container(
+                height: 10,
+                width: 10,
                 decoration: BoxDecoration(
-                  color: selectedIndex == index
-                      ? _kaspiRedSoft
-                      : Colors.transparent,
-                  borderRadius: BorderRadius.circular(18),
+                  color: item.color,
+                  shape: BoxShape.circle,
                 ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
                 child: Column(
-                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Icon(
-                      items[index].icon,
-                      size: 22,
-                      color:
-                          selectedIndex == index ? _kaspiRed : _textSecondary,
-                    ),
-                    const SizedBox(height: 6),
                     Text(
-                      items[index].label,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w700,
-                        color: selectedIndex == index
-                            ? _kaspiRed
-                            : _textSecondary,
+                      item.title,
+                      style: const TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600,
+                        color: _textPrimary,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      item.date,
+                      style: const TextStyle(
+                        fontSize: 12,
+                        color: _textSecondary,
                       ),
                     ),
                   ],
                 ),
+              ),
+              Text(
+                item.status,
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                  color: item.color,
+                ),
+              ),
+            ],
+          ),
+        ),
+        if (showDivider)
+          const Divider(
+            height: 1,
+            indent: 14,
+            endIndent: 14,
+            color: _border,
+          ),
+      ],
+    );
+  }
+}
+
+class _IdentityDocumentCard extends StatelessWidget {
+  const _IdentityDocumentCard();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(8),
+      decoration: BoxDecoration(
+        color: _surface,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: _border),
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(16),
+        child: AspectRatio(
+          aspectRatio: 512 / 665,
+          child: InteractiveViewer(
+            minScale: 1,
+            maxScale: 1.35,
+            boundaryMargin: const EdgeInsets.all(8),
+            constrained: true,
+            child: Transform.scale(
+              scale: 1.02,
+              child: Image.asset(
+                _identityPreviewAsset,
+                fit: BoxFit.contain,
+                alignment: Alignment.center,
               ),
             ),
           ),
@@ -1181,27 +1555,118 @@ class _BottomBar extends StatelessWidget {
   }
 }
 
-class _GlowCircle extends StatelessWidget {
-  const _GlowCircle({
-    required this.size,
-    required this.color,
-  });
+class _IdentityDetailsCard extends StatelessWidget {
+  const _IdentityDetailsCard({required this.details});
 
-  final double size;
-  final Color color;
+  final List<_IdentityDetail> details;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: size,
-      width: size,
       decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        boxShadow: [
-          BoxShadow(
-            color: color,
-            blurRadius: size / 2,
-            spreadRadius: size / 8,
+        color: _surface,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: _border),
+      ),
+      child: Column(
+        children: List.generate(
+          details.length,
+          (index) => _IdentityDetailRow(
+            detail: details[index],
+            showDivider: index != details.length - 1,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _IdentityDetailRow extends StatelessWidget {
+  const _IdentityDetailRow({
+    required this.detail,
+    required this.showDivider,
+  });
+
+  final _IdentityDetail detail;
+  final bool showDivider;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(
+                width: 108,
+                child: Text(
+                  detail.label,
+                  style: const TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: _textSecondary,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  detail.value,
+                  textAlign: TextAlign.right,
+                  style: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                    color: _textPrimary,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        if (showDivider)
+          const Divider(
+            height: 1,
+            indent: 14,
+            endIndent: 14,
+            color: _border,
+          ),
+      ],
+    );
+  }
+}
+
+class _PrimaryActionButton extends StatelessWidget {
+  const _PrimaryActionButton({
+    required this.label,
+    required this.icon,
+  });
+
+  final String label;
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(vertical: 15),
+      decoration: BoxDecoration(
+        color: const Color(0xFF2F7DE1),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(icon, size: 19, color: Colors.white),
+          const SizedBox(width: 8),
+          Text(
+            label,
+            style: const TextStyle(
+              fontSize: 15,
+              fontWeight: FontWeight.w700,
+              color: Colors.white,
+            ),
           ),
         ],
       ),
@@ -1209,72 +1674,238 @@ class _GlowCircle extends StatelessWidget {
   }
 }
 
-class _OverviewItem {
-  const _OverviewItem({
-    required this.value,
+class _SecondaryActionButton extends StatelessWidget {
+  const _SecondaryActionButton({
     required this.label,
-    required this.note,
     required this.icon,
   });
 
-  final String value;
   final String label;
-  final String note;
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(vertical: 15),
+      decoration: BoxDecoration(
+        color: _surface,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: const Color(0xFFC9D7EC)),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(icon, size: 19, color: const Color(0xFF3B78D1)),
+          const SizedBox(width: 8),
+          Text(
+            label,
+            style: const TextStyle(
+              fontSize: 15,
+              fontWeight: FontWeight.w700,
+              color: Color(0xFF3B78D1),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _BottomNavBar extends StatelessWidget {
+  const _BottomNavBar({required this.selectedIndex});
+
+  final int selectedIndex;
+
+  static const _items = [
+    _BottomNavItem(label: 'Главная', icon: Icons.home_outlined),
+    _BottomNavItem(label: 'Платежи', icon: Icons.grid_view_outlined),
+    _BottomNavItem(label: 'Сообщения', icon: Icons.chat_bubble_outline_rounded),
+    _BottomNavItem(label: 'Сервисы', icon: Icons.menu_rounded),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(8, 10, 8, 16),
+      decoration: const BoxDecoration(
+        color: _surface,
+        border: Border(top: BorderSide(color: _border)),
+      ),
+      child: Row(
+        children: List.generate(
+          _items.length,
+          (index) => Expanded(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    Icon(
+                      _items[index].icon,
+                      size: 23,
+                      color: selectedIndex == index ? _kaspiRed : _textSecondary,
+                    ),
+                    if (index == 2)
+                      Positioned(
+                        top: -4,
+                        right: -6,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 4,
+                            vertical: 1,
+                          ),
+                          decoration: BoxDecoration(
+                            color: _kaspiRed,
+                            borderRadius: BorderRadius.circular(999),
+                          ),
+                          child: const Text(
+                            '6',
+                            style: TextStyle(
+                              fontSize: 9,
+                              fontWeight: FontWeight.w700,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  _items[index].label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 10,
+                    fontWeight: FontWeight.w600,
+                    color: selectedIndex == index ? _kaspiRed : _textSecondary,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _PromoSlide {
+  const _PromoSlide({
+    required this.title,
+    required this.badge,
+    required this.colors,
+    required this.accentColor,
+    required this.icon,
+  });
+
+  final String title;
+  final String badge;
+  final List<Color> colors;
+  final Color accentColor;
   final IconData icon;
 }
 
-class _GovService {
-  const _GovService({
+class _HomeShortcut {
+  const _HomeShortcut({
+    required this.title,
+    required this.icon,
+    this.iconBackground,
+    this.iconColor,
+    this.opensGovServices = false,
+  });
+
+  final String title;
+  final IconData icon;
+  final Color? iconBackground;
+  final Color? iconColor;
+  final bool opensGovServices;
+}
+
+class _FinanceTile {
+  const _FinanceTile({
     required this.title,
     required this.subtitle,
     required this.badge,
-    required this.icon,
-    required this.accent,
-    required this.categories,
+    required this.color,
   });
 
   final String title;
   final String subtitle;
   final String badge;
-  final IconData icon;
-  final Color accent;
-  final List<String> categories;
+  final Color color;
 }
 
-class _Reminder {
-  const _Reminder({
+class _DealCard {
+  const _DealCard({
+    required this.title,
+    required this.badge,
+    required this.bonus,
+    required this.color,
+    required this.icon,
+  });
+
+  final String title;
+  final String badge;
+  final String bonus;
+  final Color color;
+  final IconData icon;
+}
+
+class _DocumentCardData {
+  const _DocumentCardData({
+    required this.title,
+    required this.color,
+    required this.icon,
+    this.opensIdentity = false,
+  });
+
+  final String title;
+  final Color color;
+  final IconData icon;
+  final bool opensIdentity;
+}
+
+class _GovServiceItem {
+  const _GovServiceItem({
     required this.title,
     required this.subtitle,
-    required this.action,
     required this.icon,
-    required this.tint,
   });
 
   final String title;
   final String subtitle;
-  final String action;
   final IconData icon;
-  final Color tint;
 }
 
-class _HistoryItem {
-  const _HistoryItem({
+class _GovApplicationItem {
+  const _GovApplicationItem({
     required this.title,
     required this.status,
-    required this.time,
-    required this.icon,
+    required this.date,
     required this.color,
   });
 
   final String title;
   final String status;
-  final String time;
-  final IconData icon;
+  final String date;
   final Color color;
 }
 
-class _BottomItem {
-  const _BottomItem({
+class _IdentityDetail {
+  const _IdentityDetail({
+    required this.label,
+    required this.value,
+  });
+
+  final String label;
+  final String value;
+}
+
+class _BottomNavItem {
+  const _BottomNavItem({
     required this.label,
     required this.icon,
   });

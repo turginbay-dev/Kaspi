@@ -1,11 +1,11 @@
 {
-    "name": "kaspi_gov_mockup",
-    "short_name": "kaspi_gov_mockup",
+    "name": "Kaspi",
+    "short_name": "Kaspi",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "Kaspi mockup app.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
